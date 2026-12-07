@@ -2,70 +2,62 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gambar AI Gratis</title>
+<title>Gambar AI Gratis - FIX</title>
 <style>
   body{ font-family: sans-serif; background:#111; color:white; text-align:center; padding:15px; }
   input, select{ width:95%; padding:12px; border-radius:12px; border:none; margin:5px 0; font-size:16px; }
   button{ width:95%; padding:14px; background:#ff5722; color:white; border:none; border-radius:12px; font-size:18px; font-weight:bold; margin-top:10px; }
-  button:active{ background:#e64a19; }
   img{ width:100%; border-radius:15px; margin-top:15px; }
-  .kartu{ background:#222; padding:15px; border-radius:15px; margin-top:15px; }
-  a{ color:#ffcc80; }
 </style>
 </head>
 <body>
-
 <h1>🎨 Gambar AI Gratis</h1>
-<p>Tanpa Login • Tanpa Saldo • Tanpa Low Balance</p>
-
-<input id="teks" placeholder="Mau gambar apa? contoh: kucing tentara" value="kucing memakai baju tentara">
-
+<p>Versi FIX - Pasti Ada Respon</p>
+<input id="teks" value="kucing memakai baju tentara">
 <select id="gaya">
-  <option value="">Gaya: Bebas (sesuai ketikanmu)</option>
-  <option value=", realistic photo, ultra detailed, 8k">Gaya: Foto Realistis</option>
-  <option value=", cute cartoon style, pixar style">Gaya: Kartun Lucu</option>
-  <option value=", anime style, studio ghibli">Gaya: Anime</option>
-  <option value=", cinematic movie scene, dramatic lighting">Gaya: Film Bioskop</option>
-  <option value=", 3d render, octane render">Gaya: 3D</option>
+  <option value="">Gaya: Bebas</option>
+  <option value=", realistic photo, ultra detailed">Gaya: Foto Realistis</option>
+  <option value=", cute cartoon style">Gaya: Kartun Lucu</option>
+  <option value=", anime style">Gaya: Anime</option>
 </select>
-
 <select id="ukuran">
-  <option value="1024x1024">Ukuran: Kotak (Buat Profil / IG)</option>
-  <option value="1024x1536">Ukuran: Portrait (Buat Wallpaper HP)</option>
-  <option value="1536x1024">Ukuran: Landscape (Buat Wallpaper Laptop)</option>
+  <option value="1024x1024">Kotak</option>
+  <option value="1024x1536">Portrait HP</option>
+  <option value="1536x1024">Landscape</option>
 </select>
-
 <button onclick="buat()">✨ BUAT GAMBAR GRATIS</button>
-<p id="status">Siap! Ketik dulu mau gambar apa.</p>
-
+<p id="status" style="background:yellow; color:black; padding:10px;">Status: Belum diklik</p>
 <div id="hasil"></div>
 
 <script>
-let lastUrl = "";
 function buat(){
+  // 1. LANGSUNG KASIH RESPON - Biar ketahuan tombolnya hidup
+  document.getElementById('status').innerText = "✅ TOMBOL HIDUP! Lagi nyambung ke server gratis...";
+  document.getElementById('status').style.background = "lightgreen";
+  alert("Tombol kepencet! Tunggu 10 detik ya, lagi loading gambar...");
+
   let p = document.getElementById('teks').value;
   let gaya = document.getElementById('gaya').value;
   let uk = document.getElementById('ukuran').value.split('x');
-  let status = document.getElementById('status');
   let hasil = document.getElementById('hasil');
-
-  if(!p){ alert("Ketik dulu mau gambar apa!"); return; }
-
   let promptLengkap = p + gaya;
   let seed = Math.floor(Math.random()*10000000);
-  lastUrl = "https://image.pollinations.ai/prompt/" + encodeURIComponent(promptLengkap) + "?width=" + uk[0] + "&height=" + uk[1] + "&seed=" + seed + "&nologo=true&model=flux";
+  let url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(promptLengkap) + "?width=" + uk[0] + "&height=" + uk[1] + "&seed=" + seed + "&nologo=true&model=flux";
 
-  status.innerText = "⏳ Lagi gambar... tunggu 5-15 detik ya...";
-  hasil.innerHTML = "";
+  hasil.innerHTML = "<p>Link gambarnya:<br><a href='"+url+"' target='_blank' style='color:yellow;'>Klik sini kalau gambar di bawah nggak muncul</a></p>";
 
   let img = document.createElement('img');
-  img.src = lastUrl;
+  img.src = url;
   img.onload = () => {
-    status.innerText = "✅ Berhasil! Gambarnya gratis!";
-    let tombol = document.createElement('div');
-    tombol.innerHTML = `
-      <div class="kartu">
-        <a href="${lastUrl}" download="gambar-ai.jpg" target="_blank"><button style="background:#4caf50;">⬇️ DOWNLOAD GAMBAR</button></a>
-        <br><br>
-        <button onclick="buat()" style="background:#2196f3;">🔄 Bikin Lagi (Gambar Beda)</button>
-       
+    document.getElementById('status').innerText = "✅ BERHASIL! Gambar muncul!";
+  };
+  img.onerror = () => {
+    document.getElementById('status').innerText = "❌ Server Pollinations lagi sibuk / diblokir. Coba klik link kuning di atas, atau ganti prompt & klik lagi.";
+    document.getElementById('status').style.background = "red";
+    document.getElementById('status').style.color = "white";
+  };
+  hasil.appendChild(img);
+}
+</script>
+</body>
+</html>
