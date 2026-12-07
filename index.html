@@ -1,40 +1,71 @@
-<script src="https://js.puter.com/v2/"></script>
-<h2>Pilih Model AI Kamu</h2>
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gambar AI Gratis</title>
+<style>
+  body{ font-family: sans-serif; background:#111; color:white; text-align:center; padding:15px; }
+  input, select{ width:95%; padding:12px; border-radius:12px; border:none; margin:5px 0; font-size:16px; }
+  button{ width:95%; padding:14px; background:#ff5722; color:white; border:none; border-radius:12px; font-size:18px; font-weight:bold; margin-top:10px; }
+  button:active{ background:#e64a19; }
+  img{ width:100%; border-radius:15px; margin-top:15px; }
+  .kartu{ background:#222; padding:15px; border-radius:15px; margin-top:15px; }
+  a{ color:#ffcc80; }
+</style>
+</head>
+<body>
 
-<input id="teks" placeholder="Mau gambar apa?" style="width:90%" value="kucing memakai baju tentara">
-<br><br>
+<h1>🎨 Gambar AI Gratis</h1>
+<p>Tanpa Login • Tanpa Saldo • Tanpa Low Balance</p>
 
-<label>Pilih Model:</label><br>
-<select id="model" style="width:90%; padding:10px; font-size:16px;">
-  <option value="openai/gpt-image-2.6-flare">GPT Image - OpenAI (Bagus, Cepat)</option>
-  <option value="google/gemini-3-pro-image">Nano Banana Pro - Google (Paling Pintar)</option>
-  <option value="black-forest-labs/flux-2-pro">FLUX.2 Pro (Paling Realistis)</option>
-  <option value="x-ai/grok-imagine-image-2.0">Grok Imagine 2.0 (Gaya Nyeleneh)</option>
-  <option value="stabilityai/stable-diffusion-xl-base-1.0">Stable Diffusion XL (Gratis, Jadul)</option>
+<input id="teks" placeholder="Mau gambar apa? contoh: kucing tentara" value="kucing memakai baju tentara">
+
+<select id="gaya">
+  <option value="">Gaya: Bebas (sesuai ketikanmu)</option>
+  <option value=", realistic photo, ultra detailed, 8k">Gaya: Foto Realistis</option>
+  <option value=", cute cartoon style, pixar style">Gaya: Kartun Lucu</option>
+  <option value=", anime style, studio ghibli">Gaya: Anime</option>
+  <option value=", cinematic movie scene, dramatic lighting">Gaya: Film Bioskop</option>
+  <option value=", 3d render, octane render">Gaya: 3D</option>
 </select>
-<br><br>
 
-<button onclick="buat()">Buat Gambar Pakai Model Ini</button>
-<p id="status">Status: Siap</p>
+<select id="ukuran">
+  <option value="1024x1024">Ukuran: Kotak (Buat Profil / IG)</option>
+  <option value="1024x1536">Ukuran: Portrait (Buat Wallpaper HP)</option>
+  <option value="1536x1024">Ukuran: Landscape (Buat Wallpaper Laptop)</option>
+</select>
+
+<button onclick="buat()">✨ BUAT GAMBAR GRATIS</button>
+<p id="status">Siap! Ketik dulu mau gambar apa.</p>
+
 <div id="hasil"></div>
 
 <script>
-async function buat(){
+let lastUrl = "";
+function buat(){
   let p = document.getElementById('teks').value;
-  let m = document.getElementById('model').value;
-  let namaModel = document.getElementById('model').options[document.getElementById('model').selectedIndex].text;
+  let gaya = document.getElementById('gaya').value;
+  let uk = document.getElementById('ukuran').value.split('x');
   let status = document.getElementById('status');
   let hasil = document.getElementById('hasil');
 
-  status.innerText = "⏳ Lagi gambar pakai: " + namaModel + "... tunggu ya...";
+  if(!p){ alert("Ketik dulu mau gambar apa!"); return; }
+
+  let promptLengkap = p + gaya;
+  let seed = Math.floor(Math.random()*10000000);
+  lastUrl = "https://image.pollinations.ai/prompt/" + encodeURIComponent(promptLengkap) + "?width=" + uk[0] + "&height=" + uk[1] + "&seed=" + seed + "&nologo=true&model=flux";
+
+  status.innerText = "⏳ Lagi gambar... tunggu 5-15 detik ya...";
   hasil.innerHTML = "";
 
-  try{
-    let gambar = await puter.ai.txt2img(p, { model: m });
-    hasil.appendChild(gambar);
-    status.innerText = "✅ Berhasil pakai: " + namaModel;
-  }catch(e){
-    status.innerText = "❌ Gagal pakai " + namaModel + ". Coba ganti model lain. Error: " + JSON.stringify(e).slice(0,250);
-  }
-}
-</script>
+  let img = document.createElement('img');
+  img.src = lastUrl;
+  img.onload = () => {
+    status.innerText = "✅ Berhasil! Gambarnya gratis!";
+    let tombol = document.createElement('div');
+    tombol.innerHTML = `
+      <div class="kartu">
+        <a href="${lastUrl}" download="gambar-ai.jpg" target="_blank"><button style="background:#4caf50;">⬇️ DOWNLOAD GAMBAR</button></a>
+        <br><br>
+        <button onclick="buat()" style="background:#2196f3;">🔄 Bikin Lagi (Gambar Beda)</button>
+       
