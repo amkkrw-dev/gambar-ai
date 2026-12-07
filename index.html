@@ -1,36 +1,40 @@
 <script src="https://js.puter.com/v2/"></script>
+<h2>Pilih Model AI Kamu</h2>
 
-<h3>Gambar AI v2</h3>
-<input id="teks" placeholder="Mau gambar apa?" style="width:70%">
-<button onclick="buat()">Buat Gambar</button>
-<button onclick="login()">Login Puter Dulu</button>
-<p id="status" style="color:yellow">Status: Siap</p>
+<input id="teks" placeholder="Mau gambar apa?" style="width:90%" value="kucing memakai baju tentara">
+<br><br>
+
+<label>Pilih Model:</label><br>
+<select id="model" style="width:90%; padding:10px; font-size:16px;">
+  <option value="openai/gpt-image-2.6-flare">GPT Image - OpenAI (Bagus, Cepat)</option>
+  <option value="google/gemini-3-pro-image">Nano Banana Pro - Google (Paling Pintar)</option>
+  <option value="black-forest-labs/flux-2-pro">FLUX.2 Pro (Paling Realistis)</option>
+  <option value="x-ai/grok-imagine-image-2.0">Grok Imagine 2.0 (Gaya Nyeleneh)</option>
+  <option value="stabilityai/stable-diffusion-xl-base-1.0">Stable Diffusion XL (Gratis, Jadul)</option>
+</select>
+<br><br>
+
+<button onclick="buat()">Buat Gambar Pakai Model Ini</button>
+<p id="status">Status: Siap</p>
 <div id="hasil"></div>
 
 <script>
-async function login(){
-  document.getElementById('status').innerText = "Membuka login...";
-  await puter.auth.signIn();
-  document.getElementById('status').innerText = "Sudah login! Sekarang klik Buat Gambar";
-}
-
 async function buat(){
   let p = document.getElementById('teks').value;
+  let m = document.getElementById('model').value;
+  let namaModel = document.getElementById('model').options[document.getElementById('model').selectedIndex].text;
   let status = document.getElementById('status');
   let hasil = document.getElementById('hasil');
-  
-  if(!p){ alert("Isi dulu!"); return; }
-  
-  status.innerText = "⏳ Lagi gambar... tunggu 20 detik, jangan pencet apa-apa...";
+
+  status.innerText = "⏳ Lagi gambar pakai: " + namaModel + "... tunggu ya...";
   hasil.innerHTML = "";
-  
+
   try{
-    let gambar = await puter.ai.txt2img(p);
+    let gambar = await puter.ai.txt2img(p, { model: m });
     hasil.appendChild(gambar);
-    status.innerText = "✅ BERHASIL! Gambar muncul di bawah";
+    status.innerText = "✅ Berhasil pakai: " + namaModel;
   }catch(e){
-    status.innerText = "❌ GAGAL: " + e.message;
-    alert("Error: " + e.message);
+    status.innerText = "❌ Gagal pakai " + namaModel + ". Coba ganti model lain. Error: " + JSON.stringify(e).slice(0,250);
   }
 }
 </script>
